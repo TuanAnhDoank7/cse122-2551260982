@@ -1,0 +1,136 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #F2F5F9;
+    color: #333333;
+    display: flex;
+    justify-content: center;
+}
+
+.the-cv {
+    width: 860px;
+    max-width: 100%;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    overflow: hidden;
+}
+
+/* Cột trái */
+.cot-trai {
+    background: linear-gradient(180deg, #1565C0, #0d3f7a);
+    color: #FFFFFF;
+    padding: 36px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: #1565C0;
+    font-size: 36px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.cot-trai h1 {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+    text-align: center;
+}
+
+.chuc-danh {
+    margin: 0 0 26px 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+}
+
+.lien-he {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-size: 13.5px;
+}
+
+.lien-he li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Cột phải */
+.cot-phai {
+    padding: 32px 36px;
+}
+
+.muc {
+    margin-bottom: 24px;
+}
+
+.muc:last-child {
+    margin-bottom: 0;
+}
+
+.cot-phai h3 {
+    margin: 0 0 12px 0;
+    color: #1565C0;
+    font-size: 16px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e3ebf5;
+}
+
+.cot-phai p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Thẻ kỹ năng dạng viên thuốc */
+.danh-sach-ky-nang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    background-color: #E8F0FE;
+    color: #1565C0;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Liên kết */
+.lien-ket a {
+    color: #1565C0;
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+.lien-ket a:hover {
+    color: #0d3f7a;
+}
+
+@media (max-width: 680px) {
+    .the-cv {
+        grid-template-columns: 1fr;
+    }
+}

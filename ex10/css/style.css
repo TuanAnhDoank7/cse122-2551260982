@@ -1,3 +1,15 @@
+:root {
+    --primary: #0f766e;
+    --primary-hover: #0d5c56;
+    --btn-reset-bg: #e2e8f0;
+    --btn-reset-hover: #cbd5e1;
+    --bg-page: #EEF2F6;
+    --bg-card: #FFFFFF;
+    --text-main: #1E293B;
+    --text-label: #334155;
+    --border-input: #CBD5E1;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -6,33 +18,39 @@ body {
     margin: 0;
     padding: 40px 15px;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #EEF2F6;
-    color: #1E293B;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+}
+
+main {
+    width: 100%;
     display: flex;
     justify-content: center;
 }
 
 .the-form {
-    width: 680px;
+    width: 660px;
     max-width: 100%;
-    background-color: #FFFFFF;
+    background-color: var(--bg-card);
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     overflow: hidden;
 }
 
-/* Phần tiêu đề xanh ngọc tràn viền trên */
+/* Phần tiêu đề xanh cổ vịt đậm tràn viền trên */
 .the-form header {
-    background-color: #0B6E68;
-    color: #FFFFFF;
-    padding: 24px 32px;
+    background-color: var(--primary);
+    color: var(--bg-card);
+    padding: 20px 26px;
 }
 
 .the-form h1 {
     margin: 0 0 6px 0;
     font-size: 24px;
     font-weight: bold;
-    color: #FFFFFF;
+    color: var(--bg-card);
 }
 
 .the-form header p {
@@ -43,7 +61,7 @@ body {
 
 /* Nội dung form bên dưới */
 .the-form form {
-    padding: 26px 32px 30px;
+    padding: 24px 26px 28px;
 }
 
 .dong-2-cot {
@@ -62,7 +80,7 @@ body {
     font-size: 13.5px;
     font-weight: bold;
     margin-bottom: 6px;
-    color: #334155;
+    color: var(--text-label);
 }
 
 .nhom-nhap input,
@@ -72,9 +90,9 @@ body {
     padding: 10px 12px;
     font-size: 14px;
     font-family: inherit;
-    color: #1E293B;
-    background-color: #FFFFFF;
-    border: 1px solid #CBD5E1;
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-input);
     border-radius: 6px;
     outline: none;
     transition: border-color 0.2s;
@@ -83,7 +101,7 @@ body {
 .nhom-nhap input:focus,
 .nhom-nhap select:focus,
 .nhom-nhap textarea:focus {
-    border-color: #0B6E68;
+    border-color: var(--primary);
 }
 
 /* Dòng checkbox */
@@ -93,13 +111,13 @@ body {
     gap: 8px;
     margin: 6px 0 22px 0;
     font-size: 13.5px;
-    color: #334155;
+    color: var(--text-label);
 }
 
 .nhom-kiem input[type="checkbox"] {
     width: 16px;
     height: 16px;
-    accent-color: #0B6E68;
+    accent-color: var(--primary);
     cursor: pointer;
 }
 
@@ -120,26 +138,30 @@ body {
 }
 
 .btn-gui {
-    background-color: #0B6E68;
-    color: #FFFFFF;
+    background-color: var(--primary);
+    color: var(--bg-card);
 }
 
 .btn-gui:hover {
-    background-color: #085651;
+    background-color: var(--primary-hover);
 }
 
 .btn-nhap-lai {
-    background-color: #E2E8F0;
-    color: #334155;
+    background-color: var(--btn-reset-bg);
+    color: var(--text-label);
 }
 
 .btn-nhap-lai:hover {
-    background-color: #CBD5E1;
+    background-color: var(--btn-reset-hover);
 }
 
 @media (max-width: 600px) {
     .dong-2-cot {
         grid-template-columns: 1fr;
         gap: 0;
+    }
+
+    .the-form form {
+        padding: 20px;
     }
 }

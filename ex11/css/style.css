@@ -1,3 +1,11 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-dark: #1e293b;
+    --text-light: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-white: #ffffff;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -6,8 +14,8 @@ body {
     margin: 0;
     padding: 36px 20px;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #0f172a;
-    color: #e2e8f0;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
 }
 
 .thu-vien {
@@ -23,13 +31,13 @@ body {
 .tieu-de h1 {
     margin: 0 0 8px 0;
     font-size: 26px;
-    color: #ffffff;
+    color: var(--text-white);
 }
 
 .tieu-de p {
     margin: 0;
     font-size: 14px;
-    color: #94a3b8;
+    color: var(--text-muted);
 }
 
 .luoi-anh {
@@ -40,7 +48,7 @@ body {
 
 figure {
     margin: 0;
-    background-color: #1e293b;
+    background-color: var(--card-dark);
     border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
@@ -56,7 +64,7 @@ figure img {
 figcaption {
     padding: 12px 14px;
     font-size: 13.5px;
-    color: #e2e8f0;
+    color: var(--text-light);
 }
 
 @media (max-width: 768px) {

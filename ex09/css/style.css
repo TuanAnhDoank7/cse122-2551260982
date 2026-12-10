@@ -1,3 +1,13 @@
+:root {
+    --primary: #1565C0;
+    --primary-dark: #0d3f7a;
+    --border-accent: #e3ebf5;
+    --chip-bg: #E8F0FE;
+    --bg-page: #F2F5F9;
+    --bg-card: #FFFFFF;
+    --text-main: #333333;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -6,8 +16,14 @@ body {
     margin: 0;
     padding: 35px 15px;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #F2F5F9;
-    color: #333333;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+}
+
+main {
+    width: 100%;
     display: flex;
     justify-content: center;
 }
@@ -15,7 +31,7 @@ body {
 .the-cv {
     width: 860px;
     max-width: 100%;
-    background-color: #FFFFFF;
+    background-color: var(--bg-card);
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     display: grid;
@@ -25,9 +41,15 @@ body {
 
 /* Cột trái */
 .cot-trai {
-    background: linear-gradient(180deg, #1565C0, #0d3f7a);
-    color: #FFFFFF;
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    color: var(--bg-card);
     padding: 36px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dau-ho-so {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -37,8 +59,8 @@ body {
     width: 110px;
     height: 110px;
     border-radius: 50%;
-    background-color: #FFFFFF;
-    color: #1565C0;
+    background-color: var(--bg-card);
+    color: var(--primary);
     font-size: 36px;
     font-weight: bold;
     display: flex;
@@ -88,12 +110,12 @@ body {
     margin-bottom: 0;
 }
 
-.cot-phai h3 {
+.cot-phai h2 {
     margin: 0 0 12px 0;
-    color: #1565C0;
+    color: var(--primary);
     font-size: 16px;
     padding-bottom: 6px;
-    border-bottom: 2px solid #e3ebf5;
+    border-bottom: 2px solid var(--border-accent);
 }
 
 .cot-phai p {
@@ -104,14 +126,17 @@ body {
 
 /* Thẻ kỹ năng dạng viên thuốc */
 .danh-sach-ky-nang {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
 .chip {
-    background-color: #E8F0FE;
-    color: #1565C0;
+    background-color: var(--chip-bg);
+    color: var(--primary);
     padding: 5px 14px;
     border-radius: 999px;
     font-size: 13px;
@@ -120,17 +145,21 @@ body {
 
 /* Liên kết */
 .lien-ket a {
-    color: #1565C0;
+    color: var(--primary);
     text-decoration: underline;
     font-size: 14px;
 }
 
 .lien-ket a:hover {
-    color: #0d3f7a;
+    color: var(--primary-dark);
 }
 
 @media (max-width: 680px) {
     .the-cv {
         grid-template-columns: 1fr;
+    }
+
+    .cot-phai {
+        padding: 24px 20px;
     }
 }

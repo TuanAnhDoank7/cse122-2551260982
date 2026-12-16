@@ -3,72 +3,93 @@ const ngayNhap = document.getElementById("ngay-nhap");
 const thangNhap = document.getElementById("thang-nhap");
 const namNhap = document.getElementById("nam-nhap");
 const formError = document.getElementById("form-error");
+const loiChaoEl = document.getElementById("loi-chao");
 const themeToggle = document.getElementById("theme-toggle");
+
+const inputs = [ngayNhap, thangNhap, namNhap];
 
 const dinhDangThu = new Intl.DateTimeFormat("vi-VN", {
     weekday: "long"
 });
 
-function vietHoaChuoi(text) {
-    return text.charAt(0).toUpperCase() + text.slice(1);
-}
+const vietHoaChuoi = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
-function soNgayTrongThang(thang, nam) {
+const soNgayTrongThang = (thang, nam) => {
     const date = new Date(0);
     date.setFullYear(nam, thang, 0);
     return date.getDate();
-}
+};
 
-function taoNgayChuan(ngay, thang, nam) {
+const taoNgayChuan = (ngay, thang, nam) => {
     const date = new Date(0);
     date.setFullYear(nam, thang - 1, ngay);
     date.setHours(0, 0, 0, 0);
     return date;
-}
+};
 
-function hienThiLoiChao() {
+const hienThiLoiChao = () => {
     const gio = new Date().getHours();
-    let loiChao;
+    let loiChao = "Chào buổi tối!";
 
     if (gio < 12) {
         loiChao = "Chào buổi sáng!";
     } else if (gio < 18) {
         loiChao = "Chào buổi chiều!";
-    } else {
-        loiChao = "Chào buổi tối!";
     }
 
-    document.getElementById("loi-chao").textContent = loiChao;
-}
+    if (loiChaoEl.textContent !== loiChao) {
+        loiChaoEl.textContent = loiChao;
+    }
+};
 
-function xoaTrangThaiLoi() {
+const validateDate = (ngay, thang, nam) => {
+    if (!Number.isInteger(nam) || nam < 1 || nam > 9999) {
+        return {
+            ok: false,
+            field: namNhap,
+            message: "Năm không hợp lệ (phải là số nguyên từ 1 đến 9999)."
+        };
+    }
+
+    if (!Number.isInteger(thang) || thang < 1 || thang > 12) {
+        return {
+            ok: false,
+            field: thangNhap,
+            message: "Tháng phải nằm trong khoảng từ 1 đến 12."
+        };
+    }
+
+    const maxNgay = soNgayTrongThang(thang, nam);
+    if (!Number.isInteger(ngay) || ngay < 1 || ngay > maxNgay) {
+        return {
+            ok: false,
+            field: ngayNhap,
+            message: `Ngày không hợp lệ: tháng ${thang} năm ${nam} chỉ có từ 1 đến ${maxNgay} ngày.`
+        };
+    }
+
+    return { ok: true, field: null, message: "" };
+};
+
+const xoaTrangThaiLoi = () => {
     formError.textContent = "";
-    [ngayNhap, thangNhap, namNhap].forEach(function (input) {
+    inputs.forEach((input) => {
         input.classList.remove("input-error");
         input.removeAttribute("aria-invalid");
     });
-}
+};
 
-function baoLoi(input, message) {
+const baoLoi = (input, message) => {
     formError.textContent = message;
     input.classList.add("input-error");
     input.setAttribute("aria-invalid", "true");
     input.focus();
-}
+};
 
-function capNhatLich(ngay, thang, nam) {
-    const hopLe = Number.isInteger(ngay)
-        && Number.isInteger(thang)
-        && Number.isInteger(nam)
-        && nam >= 1
-        && nam <= 9999
-        && thang >= 1
-        && thang <= 12
-        && ngay >= 1
-        && ngay <= soNgayTrongThang(thang, nam);
-
-    if (!hopLe) {
-        return false;
+const capNhatLich = (ngay, thang, nam) => {
+    const result = validateDate(ngay, thang, nam);
+    if (!result.ok) {
+        return result;
     }
 
     const date = taoNgayChuan(ngay, thang, nam);
@@ -79,26 +100,24 @@ function capNhatLich(ngay, thang, nam) {
     document.getElementById("thu").textContent =
         vietHoaChuoi(dinhDangThu.format(date));
 
-    return true;
-}
+    return result;
+};
 
-function capNhatNhanTheme() {
-    const dangToi = document.documentElement.getAttribute("data-theme") === "dark"
-        || (!document.documentElement.hasAttribute("data-theme")
-            && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    themeToggle.textContent = dangToi ? "Chế độ sáng" : "Chế độ tối";
-}
+const isDarkMode = () =>
+    document.documentElement.getAttribute("data-theme") === "dark"
+    || (!document.documentElement.hasAttribute("data-theme")
+        && window.matchMedia("(prefers-color-scheme: dark)").matches);
 
-themeToggle.addEventListener("click", function () {
-    const dangToi = document.documentElement.getAttribute("data-theme") === "dark"
-        || (!document.documentElement.hasAttribute("data-theme")
-            && window.matchMedia("(prefers-color-scheme: dark)").matches);
+const capNhatNhanTheme = () => {
+    themeToggle.textContent = isDarkMode() ? "Chế độ sáng" : "Chế độ tối";
+};
 
-    document.documentElement.setAttribute("data-theme", dangToi ? "light" : "dark");
+themeToggle.addEventListener("click", () => {
+    document.documentElement.setAttribute("data-theme", isDarkMode() ? "light" : "dark");
     capNhatNhanTheme();
 });
 
-[ngayNhap, thangNhap, namNhap].forEach(function (input) {
+inputs.forEach((input) => {
     input.addEventListener("input", xoaTrangThaiLoi);
 });
 
@@ -108,35 +127,20 @@ thangNhap.value = homNay.getMonth() + 1;
 namNhap.value = homNay.getFullYear();
 
 hienThiLoiChao();
+setInterval(hienThiLoiChao, 60000);
 capNhatNhanTheme();
 capNhatLich(homNay.getDate(), homNay.getMonth() + 1, homNay.getFullYear());
 
-formLich.addEventListener("submit", function (event) {
+formLich.addEventListener("submit", (event) => {
     event.preventDefault();
     xoaTrangThaiLoi();
 
-    const ngay = Number(ngayNhap.value.trim());
-    const thang = Number(thangNhap.value.trim());
-    const nam = Number(namNhap.value.trim());
+    const ngay = ngayNhap.value.trim() ? Number(ngayNhap.value.trim()) : NaN;
+    const thang = thangNhap.value.trim() ? Number(thangNhap.value.trim()) : NaN;
+    const nam = namNhap.value.trim() ? Number(namNhap.value.trim()) : NaN;
 
-    if (!namNhap.value.trim() || !Number.isInteger(nam) || nam < 1 || nam > 9999) {
-        baoLoi(namNhap, "Năm không hợp lệ (phải là số nguyên từ 1 đến 9999).");
-        return;
+    const result = capNhatLich(ngay, thang, nam);
+    if (!result.ok) {
+        baoLoi(result.field, result.message);
     }
-
-    if (!thangNhap.value.trim() || !Number.isInteger(thang) || thang < 1 || thang > 12) {
-        baoLoi(thangNhap, "Tháng phải nằm trong khoảng từ 1 đến 12.");
-        return;
-    }
-
-    const maxNgay = soNgayTrongThang(thang, nam);
-    if (!ngayNhap.value.trim() || !Number.isInteger(ngay) || ngay < 1 || ngay > maxNgay) {
-        baoLoi(
-            ngayNhap,
-            `Ngày không hợp lệ: tháng ${thang} năm ${nam} chỉ có từ 1 đến ${maxNgay} ngày.`
-        );
-        return;
-    }
-
-    capNhatLich(ngay, thang, nam);
 });

@@ -6,7 +6,6 @@
     <meta name="description" content="Ứng dụng in lịch theo ngày, tháng và năm">
     <title>In lịch vạn niên</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
 </head>
 <body>
     <main class="khung-bai">
@@ -32,15 +31,15 @@
             <form id="form-lich" novalidate>
                 <label>
                     Ngày
-                    <input type="number" id="ngay-nhap" name="ngay" min="1" max="31" required>
+                    <input type="number" id="ngay-nhap" name="ngay" min="1" max="31" aria-describedby="form-error" required>
                 </label>
                 <label>
                     Tháng
-                    <input type="number" id="thang-nhap" name="thang" min="1" max="12" required>
+                    <input type="number" id="thang-nhap" name="thang" min="1" max="12" aria-describedby="form-error" required>
                 </label>
                 <label>
                     Năm
-                    <input type="number" id="nam-nhap" name="nam" min="1" max="9999" required>
+                    <input type="number" id="nam-nhap" name="nam" min="1" max="9999" aria-describedby="form-error" required>
                 </label>
                 <button type="submit">In lịch</button>
             </form>
@@ -51,5 +50,7 @@
             <p>Ứng dụng In lịch vạn niên &mdash; Bài tập 12</p>
         </footer>
     </main>
+
+    <script src="js/script.js" defer></script>
 </body>
 </html>

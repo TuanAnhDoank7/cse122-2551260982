@@ -1,0 +1,10 @@
+{
+  "name": "ex14-ky-quan-thien-nhien",
+  "version": "1.0.0",
+  "description": "Trang chuyên đề 6 Kỳ quan thiên nhiên Việt Nam (HTML/CSS/JS)",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}

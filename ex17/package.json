@@ -1,0 +1,10 @@
+{
+  "name": "ex17-form-validation",
+  "version": "1.0.0",
+  "description": "Biểu mẫu đăng ký tài khoản kiểm tra dữ liệu bằng JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}

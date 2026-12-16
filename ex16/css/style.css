@@ -10,6 +10,8 @@
     --error-text: #b91c1c;
     --bg-page: #f5f3ff;
     --bg-card: #FFFFFF;
+    --footer-bg: #faf8ff;
+    --footer-text: #4b5563;
     --text-main: #1f2937;
     --border-input: #d1d5db;
 }
@@ -211,9 +213,9 @@ body {
 .todo-footer {
     padding: 14px 24px 18px;
     font-size: 13px;
-    color: #4b5563;
+    color: var(--footer-text);
     border-top: 1px solid var(--border-dashed);
-    background-color: #faf8ff;
+    background-color: var(--footer-bg);
 }
 
 @media (max-width: 520px) {
@@ -253,6 +255,8 @@ body {
     :root {
         --bg-page: #0f172a;
         --bg-card: #1e293b;
+        --footer-bg: #0f172a;
+        --footer-text: #94a3b8;
         --text-main: #e2e8f0;
         --check-border: #a78bfa;
         --border-dashed: #334155;
@@ -264,11 +268,6 @@ body {
     }
 
     .todo-form input {
-        background-color: #0f172a;
-    }
-
-    .todo-footer {
-        background-color: #0f172a;
-        color: #94a3b8;
+        background-color: var(--bg-page);
     }
 }

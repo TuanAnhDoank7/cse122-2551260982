@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy tính bỏ túi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="page-wrapper">
+        <section class="calculator" aria-label="Máy tính bỏ túi đơn giản">
+            <h1 class="sr-only">Ứng dụng Máy tính bỏ túi đơn giản</h1>
+
+            <div class="calc-screen" aria-live="polite">
+                <div class="calc-expression" id="calc-expression">0</div>
+                <div class="calc-result" id="calc-result">0</div>
+            </div>
+
+            <div class="calc-keypad" id="calc-keypad" role="group" aria-label="Bàn phím máy tính">
+                <button type="button" class="calc-btn btn-clear" data-action="clear" aria-label="Xóa toàn bộ">C</button>
+                <button type="button" class="calc-btn btn-op" data-action="paren" aria-label="Dấu ngoặc đơn">( )</button>
+                <button type="button" class="calc-btn btn-op" data-value="%" aria-label="Phần trăm">%</button>
+                <button type="button" class="calc-btn btn-op" data-value="÷" aria-label="Chia">÷</button>
+
+                <button type="button" class="calc-btn btn-num" data-value="7">7</button>
+                <button type="button" class="calc-btn btn-num" data-value="8">8</button>
+                <button type="button" class="calc-btn btn-num" data-value="9">9</button>
+                <button type="button" class="calc-btn btn-op" data-value="×" aria-label="Nhân">×</button>
+
+                <button type="button" class="calc-btn btn-num" data-value="4">4</button>
+                <button type="button" class="calc-btn btn-num" data-value="5">5</button>
+                <button type="button" class="calc-btn btn-num" data-value="6">6</button>
+                <button type="button" class="calc-btn btn-op" data-value="−" aria-label="Trừ">−</button>
+
+                <button type="button" class="calc-btn btn-num" data-value="1">1</button>
+                <button type="button" class="calc-btn btn-num" data-value="2">2</button>
+                <button type="button" class="calc-btn btn-num" data-value="3">3</button>
+                <button type="button" class="calc-btn btn-op" data-value="+" aria-label="Cộng">+</button>
+
+                <button type="button" class="calc-btn btn-num btn-zero" data-value="0">0</button>
+                <button type="button" class="calc-btn btn-num" data-value="." aria-label="Dấu thập phân">.</button>
+                <button type="button" class="calc-btn btn-equals" data-action="equals" aria-label="Bằng">=</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>

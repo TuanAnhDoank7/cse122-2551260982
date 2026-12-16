@@ -1,0 +1,11 @@
+{
+  "name": "ex15-may-tinh-bo-tui",
+  "version": "1.0.0",
+  "description": "Ứng dụng Máy tính bỏ túi đơn giản (HTML/CSS/ES Module)",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}

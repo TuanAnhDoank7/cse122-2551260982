@@ -1,0 +1,10 @@
+{
+  "name": "ex13-dong-ho-so",
+  "version": "1.0.0",
+  "description": "Ứng dụng Đồng hồ số điện tử thời gian thực (HTML/CSS/JS)",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}

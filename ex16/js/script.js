@@ -1,4 +1,4 @@
-(function () {
+(() => {
     const formEl = document.getElementById("todo-form");
     const inputEl = document.getElementById("todo-input");
     const errorEl = document.getElementById("todo-error");
@@ -12,14 +12,12 @@
         { id: 3, text: "Quay video OBS nộp bài", done: false }
     ];
 
-    function updateCounter() {
-        const remaining = tasks.filter(function (task) {
-            return !task.done;
-        }).length;
+    const updateCounter = () => {
+        const remaining = tasks.filter((task) => !task.done).length;
         counterEl.textContent = `Còn ${remaining} việc chưa hoàn thành`;
-    }
+    };
 
-    function renderTasks() {
+    const renderTasks = () => {
         listEl.textContent = "";
 
         if (tasks.length === 0) {
@@ -33,7 +31,7 @@
 
         const fragment = document.createDocumentFragment();
 
-        tasks.forEach(function (task) {
+        tasks.forEach((task) => {
             const li = document.createElement("li");
             li.className = task.done ? "todo-item done" : "todo-item";
 
@@ -41,9 +39,7 @@
             toggleBtn.type = "button";
             toggleBtn.className = "todo-toggle";
             toggleBtn.setAttribute("aria-pressed", String(task.done));
-            toggleBtn.addEventListener("click", function () {
-                toggleTask(task.id);
-            });
+            toggleBtn.addEventListener("click", () => toggleTask(task.id));
 
             const checkBox = document.createElement("span");
             checkBox.className = "todo-check";
@@ -62,9 +58,7 @@
             deleteBtn.className = "btn-delete";
             deleteBtn.textContent = "Xoá";
             deleteBtn.setAttribute("aria-label", `Xoá công việc: ${task.text}`);
-            deleteBtn.addEventListener("click", function () {
-                deleteTask(task.id);
-            });
+            deleteBtn.addEventListener("click", () => deleteTask(task.id));
 
             li.appendChild(toggleBtn);
             li.appendChild(deleteBtn);
@@ -73,21 +67,21 @@
 
         listEl.appendChild(fragment);
         updateCounter();
-    }
+    };
 
-    function showError(message) {
+    const showError = (message) => {
         errorEl.textContent = message;
         errorEl.hidden = false;
         inputEl.setAttribute("aria-invalid", "true");
-    }
+    };
 
-    function clearError() {
+    const clearError = () => {
         errorEl.textContent = "";
         errorEl.hidden = true;
         inputEl.setAttribute("aria-invalid", "false");
-    }
+    };
 
-    function addTask(text) {
+    const addTask = (text) => {
         const trimmed = text.trim();
         if (!trimmed) {
             showError("Vui lòng nhập nội dung công việc trước khi thêm!");
@@ -103,35 +97,30 @@
         nextId += 1;
         renderTasks();
         return true;
-    }
+    };
 
-    function toggleTask(id) {
-        tasks = tasks.map(function (task) {
-            if (task.id === id) {
-                return { id: task.id, text: task.text, done: !task.done };
-            }
-            return task;
-        });
+    const toggleTask = (id) => {
+        tasks = tasks.map((task) =>
+            task.id === id ? { ...task, done: !task.done } : task
+        );
         renderTasks();
-    }
+    };
 
-    function deleteTask(id) {
-        tasks = tasks.filter(function (task) {
-            return task.id !== id;
-        });
+    const deleteTask = (id) => {
+        tasks = tasks.filter((task) => task.id !== id);
         renderTasks();
-    }
+    };
 
-    function init() {
+    const init = () => {
         inputEl.setAttribute("aria-invalid", "false");
 
-        inputEl.addEventListener("input", function () {
+        inputEl.addEventListener("input", () => {
             if (inputEl.value.trim().length > 0) {
                 clearError();
             }
         });
 
-        formEl.addEventListener("submit", function (event) {
+        formEl.addEventListener("submit", (event) => {
             event.preventDefault();
             if (addTask(inputEl.value)) {
                 inputEl.value = "";
@@ -140,7 +129,7 @@
         });
 
         renderTasks();
-    }
+    };
 
-    document.addEventListener("DOMContentLoaded", init);
+    init();
 })();

@@ -29,6 +29,8 @@
         return String(value).padStart(2, "0");
     }
 
+    let lastAnnouncedMinute = -1;
+
     function updateClock() {
         const now = new Date();
         const hours = now.getHours();
@@ -44,18 +46,21 @@
         setDigitImage(secTensEl, Math.floor(seconds / 10));
         setDigitImage(secOnesEl, seconds % 10);
 
-        clockSrTimeEl.textContent = `Bây giờ là ${padTwo(hours)} giờ ${padTwo(minutes)} phút ${padTwo(seconds)} giây`;
+        if (minutes !== lastAnnouncedMinute) {
+            lastAnnouncedMinute = minutes;
+            clockSrTimeEl.textContent = `Bây giờ là ${padTwo(hours)} giờ ${padTwo(minutes)} phút`;
+        }
         greetingEl.textContent = getGreetingByHour(hours);
     }
 
     function startClock() {
         updateClock();
         const msUntilNextSecond = 1000 - new Date().getMilliseconds();
-        setTimeout(function () {
+        setTimeout(() => {
             updateClock();
             setInterval(updateClock, 1000);
         }, msUntilNextSecond);
     }
 
-    document.addEventListener("DOMContentLoaded", startClock);
+    startClock();
 })();

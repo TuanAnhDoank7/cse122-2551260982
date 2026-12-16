@@ -2,10 +2,11 @@
     --primary-green: #2E7D32;
     --accent-yellow: #FFEB3B;
     --text-green: #1b5e20;
-    --border-light: #e0e6df;
+    --border-light: #c8e6c9;
     --bg-page: #f5f7f5;
     --bg-card: #FFFFFF;
     --text-body: #334155;
+    --text-muted: #64748b;
 }
 
 * {
@@ -95,6 +96,14 @@ body {
     font-size: 14px;
     line-height: 1.5;
     color: var(--text-body);
+}
+
+.page-footer {
+    padding: 12px 24px;
+    border-top: 1px solid var(--border-light);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
 }
 
 @media (max-width: 900px) {

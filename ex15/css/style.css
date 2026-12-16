@@ -147,6 +147,13 @@ body {
     grid-column: span 2;
 }
 
+.calc-footer {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
 @media (max-width: 380px) {
     body {
         padding: 12px;

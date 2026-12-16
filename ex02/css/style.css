@@ -1,0 +1,67 @@
+:root {
+    --vang-nhat: #C9A227;
+    --vang-dam: #A8861B;
+    --mau-chu: #FFFFFF;
+    --nen-trang: #F5F5F5;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: "Times New Roman", Times, serif;
+    background-color: var(--nen-trang);
+}
+
+.banner {
+    max-width: 820px;
+    margin: 20px auto;
+    background: linear-gradient(160deg, var(--vang-nhat), var(--vang-dam));
+    color: var(--mau-chu);
+    padding: 28px 36px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+h1 {
+    color: var(--mau-chu);
+    font-size: 26px;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+.anh-noi {
+    width: 260px;
+    height: auto;
+    float: right;
+    margin: 0 0 14px 18px;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+p {
+    text-align: justify;
+    line-height: 1.6;
+    font-size: 16px;
+    margin: 0 0 14px 0;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .banner {
+        padding: 20px;
+    }
+
+    .anh-noi {
+        float: none;
+        display: block;
+        width: 100%;
+        margin: 0 0 16px 0;
+    }
+}

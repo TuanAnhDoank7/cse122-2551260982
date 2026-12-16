@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ứng dụng in lịch theo ngày, tháng và năm">
+    <title>In lịch vạn niên</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <main class="khung-bai">
+        <header class="dau-trang">
+            <h1>In lịch theo ngày</h1>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Chuyển đổi giao diện sáng tối">
+                Chế độ tối
+            </button>
+        </header>
+
+        <section aria-label="Kết quả lịch">
+            <div class="to-lich" id="ket-qua" aria-live="polite">
+                <div class="nam" id="nam">2026</div>
+                <div class="thang" id="thang">Tháng 12</div>
+                <div class="ngay" id="ngay">24</div>
+                <div class="thu" id="thu">Thứ Năm</div>
+            </div>
+        </section>
+
+        <p class="chao" id="loi-chao">Chào buổi tối!</p>
+
+        <section aria-label="Nhập ngày tháng năm">
+            <form id="form-lich" novalidate>
+                <label>
+                    Ngày
+                    <input type="number" id="ngay-nhap" name="ngay" min="1" max="31" required>
+                </label>
+                <label>
+                    Tháng
+                    <input type="number" id="thang-nhap" name="thang" min="1" max="12" required>
+                </label>
+                <label>
+                    Năm
+                    <input type="number" id="nam-nhap" name="nam" min="1" max="9999" required>
+                </label>
+                <button type="submit">In lịch</button>
+            </form>
+            <p class="form-error" id="form-error" role="alert"></p>
+        </section>
+
+        <footer class="chan-trang">
+            <p>Ứng dụng In lịch vạn niên &mdash; Bài tập 12</p>
+        </footer>
+    </main>
+</body>
+</html>

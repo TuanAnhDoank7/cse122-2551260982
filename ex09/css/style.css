@@ -1,0 +1,165 @@
+:root {
+    --primary: #1565C0;
+    --primary-dark: #0d3f7a;
+    --border-accent: #e3ebf5;
+    --chip-bg: #E8F0FE;
+    --bg-page: #F2F5F9;
+    --bg-card: #FFFFFF;
+    --text-main: #333333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.the-cv {
+    width: 860px;
+    max-width: 100%;
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    overflow: hidden;
+}
+
+/* Cột trái */
+.cot-trai {
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    color: var(--bg-card);
+    padding: 36px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dau-ho-so {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background-color: var(--bg-card);
+    color: var(--primary);
+    font-size: 36px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.cot-trai h1 {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+    text-align: center;
+}
+
+.chuc-danh {
+    margin: 0 0 26px 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+}
+
+.lien-he {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-size: 13.5px;
+}
+
+.lien-he li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Cột phải */
+.cot-phai {
+    padding: 32px 36px;
+}
+
+.muc {
+    margin-bottom: 24px;
+}
+
+.muc:last-child {
+    margin-bottom: 0;
+}
+
+.cot-phai h2 {
+    margin: 0 0 12px 0;
+    color: var(--primary);
+    font-size: 16px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border-accent);
+}
+
+.cot-phai p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Thẻ kỹ năng dạng viên thuốc */
+.danh-sach-ky-nang {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    background-color: var(--chip-bg);
+    color: var(--primary);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Liên kết */
+.lien-ket a {
+    color: var(--primary);
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+.lien-ket a:hover {
+    color: var(--primary-dark);
+}
+
+@media (max-width: 680px) {
+    .the-cv {
+        grid-template-columns: 1fr;
+    }
+
+    .cot-phai {
+        padding: 24px 20px;
+    }
+}

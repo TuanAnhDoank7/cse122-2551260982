@@ -30,7 +30,7 @@ body {
     justify-content: center;
     align-items: center;
     background-color: var(--bg-page);
-    font-family: "Times New Roman", Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 .clock-app {

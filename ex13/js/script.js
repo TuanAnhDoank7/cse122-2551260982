@@ -1,4 +1,4 @@
-(function () {
+(() => {
     const hourTensEl = document.getElementById("hour-tens");
     const hourOnesEl = document.getElementById("hour-ones");
     const minTensEl = document.getElementById("min-tens");
@@ -8,14 +8,30 @@
     const clockSrTimeEl = document.getElementById("clock-sr-time");
     const greetingEl = document.getElementById("greeting-text");
 
-    function setDigitImage(imgEl, digit) {
-        const src = `images/0${digit}.gif`;
-        if (imgEl.getAttribute("src") !== src) {
-            imgEl.setAttribute("src", src);
-        }
-    }
+    const digitImages = [
+        hourTensEl,
+        hourOnesEl,
+        minTensEl,
+        minOnesEl,
+        secTensEl,
+        secOnesEl
+    ];
 
-    function getGreetingByHour(hour) {
+    digitImages.forEach((imgEl) => {
+        imgEl.addEventListener("error", () => {
+            imgEl.alt = imgEl.dataset.digit || "0";
+        });
+    });
+
+    const setDigitImage = (imgEl, digit) => {
+        const src = `images/0${digit}.gif`;
+        imgEl.dataset.digit = String(digit);
+        if (!imgEl.src.endsWith(src)) {
+            imgEl.src = src;
+        }
+    };
+
+    const getGreetingByHour = (hour) => {
         if (hour < 12) {
             return "Chào buổi sáng!";
         }
@@ -23,15 +39,13 @@
             return "Chào buổi chiều!";
         }
         return "Chào buổi tối!";
-    }
+    };
 
-    function padTwo(value) {
-        return String(value).padStart(2, "0");
-    }
+    const padTwo = (value) => String(value).padStart(2, "0");
 
     let lastAnnouncedMinute = -1;
 
-    function updateClock() {
+    const updateClock = () => {
         const now = new Date();
         const hours = now.getHours();
         const minutes = now.getMinutes();
@@ -50,17 +64,21 @@
             lastAnnouncedMinute = minutes;
             clockSrTimeEl.textContent = `Bây giờ là ${padTwo(hours)} giờ ${padTwo(minutes)} phút`;
         }
-        greetingEl.textContent = getGreetingByHour(hours);
-    }
 
-    function startClock() {
+        const nextGreeting = getGreetingByHour(hours);
+        if (greetingEl.textContent !== nextGreeting) {
+            greetingEl.textContent = nextGreeting;
+        }
+    };
+
+    const startClock = () => {
         updateClock();
         const msUntilNextSecond = 1000 - new Date().getMilliseconds();
         setTimeout(() => {
             updateClock();
-            setInterval(updateClock, 1000);
+            setInterval(() => updateClock(), 1000);
         }, msUntilNextSecond);
-    }
+    };
 
     startClock();
 })();

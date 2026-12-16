@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đồng hồ số điện tử thời gian thực</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="clock-app">
+        <header>
+            <h1 class="sr-only">Đồng hồ số điện tử thời gian thực</h1>
+        </header>
+
+        <section class="clock-panel" aria-label="Đồng hồ điện tử hiển thị giờ hiện tại">
+            <img id="hour-tens" class="clock-digit" src="images/00.gif" alt="" aria-hidden="true" width="48" height="80">
+            <img id="hour-ones" class="clock-digit" src="images/00.gif" alt="" aria-hidden="true" width="48" height="80">
+            <img class="clock-colon" src="images/haicham.gif" alt="" aria-hidden="true" width="24" height="80">
+            <img id="min-tens" class="clock-digit" src="images/00.gif" alt="" aria-hidden="true" width="48" height="80">
+            <img id="min-ones" class="clock-digit" src="images/00.gif" alt="" aria-hidden="true" width="48" height="80">
+            <img class="clock-colon" src="images/haicham.gif" alt="" aria-hidden="true" width="24" height="80">
+            <img id="sec-tens" class="clock-digit" src="images/00.gif" alt="" aria-hidden="true" width="48" height="80">
+            <img id="sec-ones" class="clock-digit" src="images/00.gif" alt="" aria-hidden="true" width="48" height="80">
+            <p class="sr-only" id="clock-sr-time" aria-live="polite">Bây giờ là 00 giờ 00 phút 00 giây</p>
+        </section>
+
+        <section class="greeting-panel" aria-live="polite" aria-label="Lời chào theo giờ hệ thống">
+            <p class="greeting-text" id="greeting-text">Chào buổi sáng!</p>
+        </section>
+    </main>
+
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>

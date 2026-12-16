@@ -119,7 +119,5 @@ body {
 @media (prefers-color-scheme: dark) {
     :root {
         --bg-page: #0f172a;
-        --bg-card: #1e293b;
-        --greeting-red: #f87171;
     }
 }

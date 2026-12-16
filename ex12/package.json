@@ -1,0 +1,10 @@
+{
+  "name": "ex12-in-lich-van-nien",
+  "version": "1.0.0",
+  "description": "Ứng dụng in lịch tờ theo Ngày - Tháng - Năm (HTML/CSS/JS)",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}

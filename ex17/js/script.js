@@ -1,4 +1,4 @@
-(function () {
+(() => {
     const formEl = document.getElementById("register-form");
     const fullNameInput = document.getElementById("full-name");
     const emailInput = document.getElementById("email");
@@ -8,7 +8,7 @@
 
     const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    function setFieldState(inputEl, feedbackEl, isValid, message) {
+    const setFieldState = (inputEl, feedbackEl, isValid, message) => {
         inputEl.classList.remove("is-valid", "is-invalid");
         feedbackEl.classList.remove("is-valid", "is-invalid");
 
@@ -25,9 +25,9 @@
             feedbackEl.setAttribute("role", "alert");
             feedbackEl.textContent = message;
         }
-    }
+    };
 
-    function validateFullName() {
+    const validateFullName = () => {
         const value = fullNameInput.value.trim();
         const feedbackEl = document.getElementById("full-name-feedback");
 
@@ -42,9 +42,9 @@
 
         setFieldState(fullNameInput, feedbackEl, true, "✓ Hợp lệ");
         return true;
-    }
+    };
 
-    function validateEmail() {
+    const validateEmail = () => {
         const value = emailInput.value.trim();
         const feedbackEl = document.getElementById("email-feedback");
 
@@ -62,9 +62,9 @@
 
         setFieldState(emailInput, feedbackEl, true, "✓ Hợp lệ");
         return true;
-    }
+    };
 
-    function validatePassword() {
+    const validatePassword = () => {
         const value = passwordInput.value;
         const feedbackEl = document.getElementById("password-feedback");
 
@@ -79,9 +79,9 @@
 
         setFieldState(passwordInput, feedbackEl, true, "✓ Hợp lệ");
         return true;
-    }
+    };
 
-    function validateConfirmPassword() {
+    const validateConfirmPassword = () => {
         const value = confirmPasswordInput.value;
         const passwordValue = passwordInput.value;
         const feedbackEl = document.getElementById("confirm-password-feedback");
@@ -97,26 +97,26 @@
 
         setFieldState(confirmPasswordInput, feedbackEl, true, "✓ Hợp lệ");
         return true;
-    }
+    };
 
-    function clearStatus() {
+    const clearStatus = () => {
         statusEl.hidden = true;
         statusEl.textContent = "";
         statusEl.classList.remove("is-success");
-    }
+    };
 
-    function init() {
-        fullNameInput.addEventListener("input", function () {
+    const init = () => {
+        fullNameInput.addEventListener("input", () => {
             clearStatus();
             validateFullName();
         });
 
-        emailInput.addEventListener("input", function () {
+        emailInput.addEventListener("input", () => {
             clearStatus();
             validateEmail();
         });
 
-        passwordInput.addEventListener("input", function () {
+        passwordInput.addEventListener("input", () => {
             clearStatus();
             validatePassword();
             if (
@@ -128,12 +128,12 @@
             }
         });
 
-        confirmPasswordInput.addEventListener("input", function () {
+        confirmPasswordInput.addEventListener("input", () => {
             clearStatus();
             validateConfirmPassword();
         });
 
-        formEl.addEventListener("submit", function (event) {
+        formEl.addEventListener("submit", (event) => {
             event.preventDefault();
 
             const results = [
@@ -143,9 +143,7 @@
                 { input: confirmPasswordInput, ok: validateConfirmPassword() }
             ];
 
-            const firstInvalid = results.find(function (item) {
-                return !item.ok;
-            });
+            const firstInvalid = results.find((item) => !item.ok);
 
             if (firstInvalid) {
                 clearStatus();
@@ -157,7 +155,7 @@
             statusEl.classList.add("is-success");
             statusEl.hidden = false;
         });
-    }
+    };
 
-    document.addEventListener("DOMContentLoaded", init);
+    init();
 })();

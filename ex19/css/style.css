@@ -1,0 +1,124 @@
+:root {
+    --gold-title: #C9A227;
+    --gold-shadow: #8a6d14;
+    --dashed-orange: #E07B00;
+    --keyword-red: #C62828;
+    --bg-page: #fdfaf5;
+    --bg-box: #FFFFFF;
+    --text-main: #2d3748;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 28px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.page-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.landmark-layout {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.landmark-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    object-fit: cover;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.landmark-media img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+}
+
+.landmark-content h1 {
+    color: var(--gold-title);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.3;
+    text-shadow: 1px 1px 0 var(--gold-shadow), 2px 3px 6px rgba(0, 0, 0, 0.22);
+}
+
+.content-box {
+    padding: 18px 22px;
+    background-color: var(--bg-box);
+    border: 2px dashed var(--dashed-orange);
+    border-radius: 8px;
+}
+
+.content-box p {
+    font-size: 15px;
+    line-height: 1.75;
+    text-align: justify;
+    margin-bottom: 14px;
+}
+
+.content-box p:last-child {
+    margin-bottom: 0;
+}
+
+.keyword {
+    color: var(--keyword-red);
+    font-weight: 700;
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .landmark-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .landmark-media img {
+        max-width: 340px;
+        margin: 0 auto;
+    }
+
+    .landmark-content h1 {
+        font-size: 23px;
+        text-align: center;
+    }
+
+    .content-box {
+        padding: 16px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #0f172a;
+        --bg-box: #1e293b;
+        --text-main: #e2e8f0;
+        --gold-title: #facc15;
+        --gold-shadow: #854d0e;
+        --keyword-red: #f87171;
+    }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE.TLU Travel - Khám phá Việt Nam</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top" class="bg-body-tertiary d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#top">CSE.TLU Travel</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-chinh"
+                aria-controls="menu-chinh" aria-expanded="false" aria-label="Thu gọn menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu-chinh">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active bg-white bg-opacity-25 rounded px-2" aria-current="page"
+                            href="#top">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#diem-den">Điểm đến</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#lien-he">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4 flex-grow-1">
+
+        <div class="p-4 mb-4 bg-white rounded-3 shadow-sm text-center" id="tour">
+            <h1 class="display-6 fw-bold text-primary">Khám phá Việt Nam</h1>
+            <p class="text-muted mb-0">Giao diện sử dụng Bootstrap Navbar và Grid 12 cột.</p>
+            <button class="btn btn-primary mt-3" type="button">Đặt tour ngay</button>
+
+            <div class="row g-4 text-start mt-4" id="diem-den">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="p-2 pb-0">
+                            <img src="images/1-vinh-ha-long.jpg" class="card-img-top rounded"
+                                alt="Vịnh Hạ Long với hàng nghìn đảo đá vôi" width="264" height="148" loading="lazy"
+                                decoding="async">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Vịnh Hạ Long</h5>
+                            <p class="card-text text-muted small">
+                                Kỳ quan thiên nhiên với hàng nghìn đảo đá vôi.
+                            </p>
+                            <a href="#tour" class="btn btn-outline-primary btn-sm">Xem thêm</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="p-2 pb-0">
+                            <img src="images/3-thac-ban-gioc.jpg" class="card-img-top rounded"
+                                alt="Thác Bản Giốc chảy qua núi đá Cao Bằng" width="186" height="148" loading="lazy"
+                                decoding="async">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Thác Bản Giốc</h5>
+                            <p class="card-text text-muted small">
+                                Thác nước hùng vĩ bậc nhất vùng biên giới phía Bắc.
+                            </p>
+                            <a href="#tour" class="btn btn-outline-primary btn-sm">Xem thêm</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="p-2 pb-0">
+                            <img src="images/4-fansipan.jpg" class="card-img-top rounded"
+                                alt="Đỉnh Fansipan trong mây mù Tây Bắc" width="242" height="148" loading="lazy"
+                                decoding="async">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Đỉnh Fansipan</h5>
+                            <p class="card-text text-muted small">
+                                Nóc nhà Đông Dương giữa mây mù Tây Bắc.
+                            </p>
+                            <a href="#tour" class="btn btn-outline-primary btn-sm">Xem thêm</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3" id="lien-he">
+        &copy; 2026 CSE.TLU &ndash; Bootstrap 5.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
